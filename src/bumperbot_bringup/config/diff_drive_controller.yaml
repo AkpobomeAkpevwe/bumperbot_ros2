@@ -1,0 +1,45 @@
+controller_manager:
+  ros__parameters:
+
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_cont:
+      type: diff_drive_controller/DiffDriveController
+
+    forward_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+
+diff_cont:
+  ros__parameters:
+
+    left_wheel_names:
+      - wheel_left_joint
+
+    right_wheel_names:
+      - wheel_right_joint
+
+    wheel_separation: 0.14
+    wheel_radius: 0.033
+
+    publish_rate: 50.0
+
+    base_frame_id: base_link
+    odom_frame_id: odom
+
+    enable_odom_tf: true
+
+    use_stamped_vel: false
+
+
+forward_velocity_controller:
+  ros__parameters:
+
+    joints:
+      - wheel_right_joint
+      - wheel_left_joint
+
+    interface_name: velocity

@@ -1,0 +1,13 @@
+controller_manager:
+  ros__parameters:
+
+    forward_velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+
+forward_velocity_controller:
+  ros__parameters:
+
+    joints:
+      - wheel_right_joint
+      - wheel_left_joint

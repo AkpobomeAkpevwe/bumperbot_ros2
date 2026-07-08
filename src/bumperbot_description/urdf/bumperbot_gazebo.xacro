@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+
+<robot name="bumperbot" xmlns:xacro="http://ros.org/wiki/xacro">
+    <ros2_control name="GazeboSimSystem" type="system">
+
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+
+        <joint name="wheel_left_joint">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="wheel_right_joint">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+    </ros2_control>
+
+    <gazebo reference="wheel_right_link">
+        <mu1>10.0</mu1>
+        <mu2>10.0</mu2>
+        <kp>1000000000000.0</kp>
+        <kd>10.0</kd>
+        <!--<min_depth>0.001</min_depth>
+        <maxVel>0.1</maxVel>-->
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <gazebo reference="wheel_left_link">
+        <mu1>10.0</mu1>
+        <mu2>10.0</mu2>
+        <kp>1000000000000.0</kp>
+        <kd>10.0</kd>
+        <!--<min_depth>0.001</min_depth>
+        <maxVel>0.1</maxVel>-->
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <gazebo reference="caster_front_link">
+        <mu1>0.1</mu1>
+        <mu2>0.1</mu2>
+        <kp>1000000.0</kp>
+        <kd>100.0</kd>
+        <!--<min_depth>0.001</min_depth>
+        <maxVel>0.1</maxVel>-->
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <gazebo reference="caster_rear_link">
+        <mu1>0.1</mu1>
+        <mu2>0.1</mu2>
+        <kp>1000000.0</kp>
+        <kd>100.0</kd>
+        <!--<min_depth>0.001</min_depth>
+        <maxVel>0.1</maxVel>-->
+        <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <gazebo>
+        <plugin
+            filename="libgz_ros2_control-system.so"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+
+            <parameters>
+                /home/akp/bumperbot/install/bumperbot_bringup/share/bumperbot_bringup/config/diff_drive_controller.yaml
+            </parameters>
+
+        </plugin>
+    </gazebo>
+    
+</robot>

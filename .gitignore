@@ -1,0 +1,31 @@
+# ROS2 build
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Linux
+*.swp
+*.swo
+
+# Python virtual environments
+.venv/
+venv/
+
+# Generated files
+*.db
+
+# ROS bag files
+*.db3
+
+# Temporary
+*.tmp
